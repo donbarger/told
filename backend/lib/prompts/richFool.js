@@ -30,3 +30,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 startupOffice, investmentMeeting, spreadsheet, lateNightDesk, expansionMode, boardroom, wealthDisplay, apartment, longRoad, coldStreet, homeOffice
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Comfortable and confident, with a quiet sobering undertone.";

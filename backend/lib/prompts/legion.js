@@ -30,3 +30,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 abandoned, shoreline, cliff, graveyard, edge, hillside, ground, restoration, doorway, homecoming, openRoad
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Dark and restless at first, settling into calm and peace.";

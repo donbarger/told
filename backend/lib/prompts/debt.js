@@ -30,3 +30,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 officePower, apartment, loneliness, coldStreet, roadsideHelp, longRoad, embrace, feast
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Sober and deliberate; let the weight of mercy, given and withheld, land.";

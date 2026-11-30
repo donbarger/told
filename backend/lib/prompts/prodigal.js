@@ -30,3 +30,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 departure, cityNight, penthouse, bottleService, wealthDisplay, party, drinkingAlone, morningAfter, apartment, moneyRunning, loneliness, streetWork, coldStreet, pigstyMoment, longRoad, fatherRunning, embrace, feast
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Warm, unhurried storyteller; quiet emotion at the homecoming.";

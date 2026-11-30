@@ -78,7 +78,7 @@ export default function WitnessScreen(props) {
 
             <p className="wit-prose">{currentCard.scene}</p>
 
-            {audioEnabled && <NarrationButton text={currentCard.scene} autoplay={true} />}
+            {audioEnabled && <NarrationButton text={currentCard.scene} storyId={activeStory?.id} autoplay={true} />}
 
             {loading && (
               <div className="wit-loading-inline">

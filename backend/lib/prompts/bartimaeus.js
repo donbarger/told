@@ -30,3 +30,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 coldStreet, streetWork, apartment, loneliness, crowdWatching, longRoad, embrace, feast
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Plain and earnest, gathering urgency when the crowd says be quiet.";

@@ -79,8 +79,9 @@ GOOGLE_CLIENT_SECRET=<same>
 ANTHROPIC_API_KEY=<Told's own key: Keychain TOLD_ANTHROPIC_API_KEY>
 ADMIN_EMAILS=dbarger@imb.org,donbarger@gmail.com
 
-# Optional — only if you want TTS narration in production
-# TTS_SERVER_URL=https://your-tts-endpoint
+# Optional — narration. Either one turns the Listen button on.
+# OPENROUTER_API_KEY=<Told's own OpenRouter key>   # primary: Gemini TTS, voice Kore
+# TTS_SERVER_URL=https://your-tts-endpoint        # fallback: Kokoro
 # HF_TTS_VOICE=am_michael
 ```
 

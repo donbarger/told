@@ -7381,6 +7381,26 @@
           "value": "false"
         }
       ]
+    },
+    {
+      "bom-ref": "model:google-gemini-3.8-flash-lite-tts",
+      "type": "machine-learning-model",
+      "name": "google/gemini-3.8-flash-lite-tts",
+      "description": "text-to-speech model (narration)",
+      "properties": [
+        {
+          "name": "donbarger:model:served-via",
+          "value": "OpenRouter /audio/speech (Google AI Studio, Google Vertex)"
+        },
+        {
+          "name": "donbarger:model:prc-risk-family",
+          "value": "false"
+        },
+        {
+          "name": "donbarger:model:western-provider-pin",
+          "value": "false (closed maker-served model; allow-listed in lib/tts.js)"
+        }
+      ]
     }
   ],
   "services": [
@@ -7398,6 +7418,23 @@
       ],
       "endpoints": [
         "https://api.anthropic.com/v1/messages"
+      ]
+    },
+    {
+      "bom-ref": "service:openrouter-tts",
+      "name": "OpenRouter (audio/speech)",
+      "description": "Narration TTS, primary (google/gemini-3.8-flash-lite-tts, served by Google only)",
+      "authenticated": true,
+      "x-trust-boundary": true,
+      "data": [
+        {
+          "flow": "outbound",
+          "classification": "narration text \u2014 one scene's prose plus the story's fixed delivery direction"
+        }
+      ],
+      "endpoints": [
+        "https://openrouter.ai/api/v1/audio/speech",
+        "https://openrouter.ai/api/v1/key"
       ]
     }
   ],

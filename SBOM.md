@@ -1,6 +1,6 @@
 # SBOM — Told — the parables, firsthand
 
-**Last updated:** 2026-11-22  
+**Last updated:** 2026-11-29  
 **Runtime:** Node.js (Express) + React frontend  
 **Lockfile of record:** `backend/package-lock.json`, `frontend/package-lock.json` — transitive dependencies live there, not here  
 **Deployed at:** https://told.thegreatpursuit.faith  
@@ -31,6 +31,8 @@ An interactive parables project: twenty-four of the stories Jesus told, stepped 
 | Service | Used for | Credential (env var name) | What leaves the machine |
 |---|---|---|---|
 | Anthropic API (`api.anthropic.com`) | Claude inference: scene generation | `ANTHROPIC_API_KEY` (Keychain: `TOLD_ANTHROPIC_API_KEY`) | prompt text — the story's system prompt plus the player's stats, choices and journal lines. No names or emails. |
+| OpenRouter (`openrouter.ai/api/v1/audio/speech`) → Google | Narration, primary: `google/gemini-3.8-flash-lite-tts`, voice Kore | `OPENROUTER_API_KEY` (Keychain: `TOLD_OPENROUTER_API_KEY` once minted; `OPENROUTER_API_KEY` until then) | **narration text** — one scene's prose per request, plus that story's fixed delivery direction (`instructions`). No names, emails or ids. `/api/v1/key` is also called (no payload) for the health check. |
+| Kokoro on the Mac Studio (`TTS_SERVER_URL`, over Tailscale) | Narration, fallback only | none | narration text, to Don's own machine |
 
 ## Inbound callers
 
@@ -44,7 +46,9 @@ An interactive parables project: twenty-four of the stories Jesus told, stepped 
 
 | Model | Provider routing | Notes |
 |---|---|---|
-| `claude-haiku-5-5` | Anthropic API, direct (`@anthropic-ai/sdk`) | `effort: low`, `max_tokens` 16000; no sampling parameters; no server-side fallback exists for Haiku 5.5. Not a PRC-risk family, so the OpenRouter provider pin does not apply, and Told no longer calls OpenRouter at all. |
+| `claude-haiku-5-5` | Anthropic API, direct (`@anthropic-ai/sdk`) | `effort: low`, `max_tokens` 16000; no sampling parameters; no server-side fallback exists for Haiku 5.5. Not a PRC-risk family; called directly, not through OpenRouter. |
+| `google/gemini-3.8-flash-lite-tts` | OpenRouter `/audio/speech`; endpoints Google AI Studio + Google Vertex only (checked 2026-11-29) | Narration. Closed, maker-served, so exempt from the Western-provider pin — and that route ignores `provider.only` anyway, so `lib/tts.js` refuses every other model before any network call (`SPEECH_MODELS_ALLOWED`). |
+| Kokoro-82M | self-hosted, Mac Studio | Narration fallback. Runs locally; no cloud routing. |
 
 ## Third-party frontend assets
 
@@ -81,4 +85,5 @@ All direct dependencies are permissive — MIT / Apache-2.0 / BSD / ISC / Unlice
 | 2026-08-05 | Added `sbom.cdx.json` (CycloneDX, syft-generated) so the SBOM is machine-readable and scannable; this file became its human companion. |
 | 2026-10-29 | Claude moved from OpenRouter to the Anthropic API directly (#30): added `@anthropic-ai/sdk` 1.3.0, OpenRouter service replaced by Anthropic, model is now `claude-haiku-5-5`. `sbom.cdx.json` regenerated with syft 1.51.0; that also picked up the earlier `qs` 6.15.2 and `body-parser` 1.20.6 bumps and the two GitHub Actions. |
 | 2026-11-08 | Security advisories: `qs` override 6.15.2 → 6.16.2 and `body-parser` override 1.20.6 → 1.20.9 (both pinned in `backend/package.json` `overrides`), which lets `express` move 4.22.1 → 4.22.3; frontend lockfile takes `vite` 6.4.3 → 6.4.5 and `source-map-js` 1.2.1 → 1.2.2 (dev/build-time only, so not in the JSON). `sbom.cdx.json` regenerated with syft 1.51.0; the hand-written project metadata, Anthropic service and `claude-haiku-5-5` model entries were carried over, and GitHub Actions found inside `node_modules` workflow files were left out. Still 152 components. |
+| 2026-11-29 | Narration moved to Gemini 3.8 Flash-Lite TTS through OpenRouter (Kokoro kept as the fallback): new OpenRouter service and model rows. No npm dependency change (plain `fetch`); `sbom.cdx.json` gains the hand-written OpenRouter service and model entries. |
 | 2026-11-22 | Added the **Inbound callers** table: the FaithBot admin's server-to-server summary (`GET /api/internal/summary`, `TOLD_INTERNAL_TOKEN`, aggregates only). No dependency change, so `sbom.cdx.json` is unchanged. Infrastructure rows corrected from PM2 to systemd. |

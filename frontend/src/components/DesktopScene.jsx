@@ -165,7 +165,7 @@ export default function DesktopScene({ story, card, onChoice, loading, error, st
                   </div>
                 )}
                 <p className="ds-narrative">{card.scene}</p>
-                {audioEnabled && <NarrationButton text={card.scene} autoplay={true} />}
+                {audioEnabled && <NarrationButton text={card.scene} storyId={story?.id} autoplay={true} />}
               </>
             )}
 
