@@ -28,3 +28,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 penthouse, wealthDisplay, officePower, coldStreet, streetWork, apartment, roadsideHelp, feast, homeGate, longRoad
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Composed and quiet, gently unsettling; slow down at the man by the gate.";

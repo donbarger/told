@@ -1,27 +1,27 @@
-import { SYSTEM_PROMPT as prodigalPrompt }  from './prodigal.js';
-import { SYSTEM_PROMPT as samaritanPrompt } from './samaritan.js';
-import { SYSTEM_PROMPT as zacchaeusPrompt } from './zacchaeus.js';
-import { SYSTEM_PROMPT as wellPrompt }      from './well.js';
-import { SYSTEM_PROMPT as richRulerPrompt } from './richRuler.js';
-import { SYSTEM_PROMPT as bartimaeusPrompt }from './bartimaeus.js';
-import { SYSTEM_PROMPT as talentsPrompt }   from './talents.js';
-import { SYSTEM_PROMPT as debtPrompt }      from './debt.js';
-import { SYSTEM_PROMPT as gatePrompt }      from './gate.js';
-import { SYSTEM_PROMPT as widowPrompt }     from './widow.js';
-import { SYSTEM_PROMPT as sowerPrompt }     from './sower.js';
-import { SYSTEM_PROMPT as elderPrompt }     from './elder.js';
-import { SYSTEM_PROMPT as phariseePrompt }  from './pharisee.js';
-import { SYSTEM_PROMPT as marthaPrompt }    from './martha.js';
-import { SYSTEM_PROMPT as nicodemusPrompt } from './nicodemus.js';
-import { SYSTEM_PROMPT as richFoolPrompt }  from './richFool.js';
-import { SYSTEM_PROMPT as virginsPrompt }   from './virgins.js';
-import { SYSTEM_PROMPT as waterPrompt }     from './water.js';
-import { SYSTEM_PROMPT as poolPrompt }      from './pool.js';
-import { SYSTEM_PROMPT as blindManPrompt }  from './blindMan.js';
-import { SYSTEM_PROMPT as adulteryPrompt }  from './adultery.js';
-import { SYSTEM_PROMPT as treasurePrompt }  from './treasure.js';
-import { SYSTEM_PROMPT as laborersPrompt }  from './laborers.js';
-import { SYSTEM_PROMPT as legionPrompt }    from './legion.js';
+import { SYSTEM_PROMPT as prodigalPrompt, NARRATION_MOOD as prodigalMood } from './prodigal.js';
+import { SYSTEM_PROMPT as samaritanPrompt, NARRATION_MOOD as samaritanMood } from './samaritan.js';
+import { SYSTEM_PROMPT as zacchaeusPrompt, NARRATION_MOOD as zacchaeusMood } from './zacchaeus.js';
+import { SYSTEM_PROMPT as wellPrompt, NARRATION_MOOD as wellMood } from './well.js';
+import { SYSTEM_PROMPT as richRulerPrompt, NARRATION_MOOD as richRulerMood } from './richRuler.js';
+import { SYSTEM_PROMPT as bartimaeusPrompt, NARRATION_MOOD as bartimaeusMood } from './bartimaeus.js';
+import { SYSTEM_PROMPT as talentsPrompt, NARRATION_MOOD as talentsMood } from './talents.js';
+import { SYSTEM_PROMPT as debtPrompt, NARRATION_MOOD as debtMood } from './debt.js';
+import { SYSTEM_PROMPT as gatePrompt, NARRATION_MOOD as gateMood } from './gate.js';
+import { SYSTEM_PROMPT as widowPrompt, NARRATION_MOOD as widowMood } from './widow.js';
+import { SYSTEM_PROMPT as sowerPrompt, NARRATION_MOOD as sowerMood } from './sower.js';
+import { SYSTEM_PROMPT as elderPrompt, NARRATION_MOOD as elderMood } from './elder.js';
+import { SYSTEM_PROMPT as phariseePrompt, NARRATION_MOOD as phariseeMood } from './pharisee.js';
+import { SYSTEM_PROMPT as marthaPrompt, NARRATION_MOOD as marthaMood } from './martha.js';
+import { SYSTEM_PROMPT as nicodemusPrompt, NARRATION_MOOD as nicodemusMood } from './nicodemus.js';
+import { SYSTEM_PROMPT as richFoolPrompt, NARRATION_MOOD as richFoolMood } from './richFool.js';
+import { SYSTEM_PROMPT as virginsPrompt, NARRATION_MOOD as virginsMood } from './virgins.js';
+import { SYSTEM_PROMPT as waterPrompt, NARRATION_MOOD as waterMood } from './water.js';
+import { SYSTEM_PROMPT as poolPrompt, NARRATION_MOOD as poolMood } from './pool.js';
+import { SYSTEM_PROMPT as blindManPrompt, NARRATION_MOOD as blindManMood } from './blindMan.js';
+import { SYSTEM_PROMPT as adulteryPrompt, NARRATION_MOOD as adulteryMood } from './adultery.js';
+import { SYSTEM_PROMPT as treasurePrompt, NARRATION_MOOD as treasureMood } from './treasure.js';
+import { SYSTEM_PROMPT as laborersPrompt, NARRATION_MOOD as laborersMood } from './laborers.js';
+import { SYSTEM_PROMPT as legionPrompt, NARRATION_MOOD as legionMood } from './legion.js';
 import { buildUserMessage }                  from './shared.js';
 
 export const PROMPTS = {
@@ -49,6 +49,34 @@ export const PROMPTS = {
   treasure:   treasurePrompt,
   laborers:   laborersPrompt,
   legion:     legionPrompt,
+};
+
+// Narration delivery direction per story (see NARRATION_MOOD in each story file).
+export const NARRATION_MOODS = {
+  prodigal: prodigalMood,
+  samaritan: samaritanMood,
+  zacchaeus: zacchaeusMood,
+  well: wellMood,
+  richRuler: richRulerMood,
+  bartimaeus: bartimaeusMood,
+  talents: talentsMood,
+  debt: debtMood,
+  gate: gateMood,
+  widow: widowMood,
+  sower: sowerMood,
+  elder: elderMood,
+  pharisee: phariseeMood,
+  martha: marthaMood,
+  nicodemus: nicodemusMood,
+  richFool: richFoolMood,
+  virgins: virginsMood,
+  water: waterMood,
+  pool: poolMood,
+  blindMan: blindManMood,
+  adultery: adulteryMood,
+  treasure: treasureMood,
+  laborers: laborersMood,
+  legion: legionMood,
 };
 
 export { buildUserMessage };

@@ -73,7 +73,7 @@ export default function EncounterScreen(props) {
 
             <p className="enc-prose">{currentCard.scene}</p>
 
-            {audioEnabled && <NarrationButton text={currentCard.scene} autoplay={true} />}
+            {audioEnabled && <NarrationButton text={currentCard.scene} storyId={activeStory?.id} autoplay={true} />}
 
             {loading && (
               <div className="enc-loading-inline">

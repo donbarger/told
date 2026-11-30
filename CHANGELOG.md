@@ -3,6 +3,26 @@
 All notable changes to **Told** are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased — narration on Gemini TTS, with a mood per story (2026-11-29)
+
+- **Narration now comes from Gemini 3.8 Flash-Lite TTS through OpenRouter**, voice Kore. The
+  self-hosted Kokoro server stays as the fallback when OpenRouter is unset or fails.
+- **Each story has a delivery mood** (`NARRATION_MOOD` in `backend/lib/prompts/<story>.js`), sent in
+  Gemini's separate `instructions` field (in `input` the model reads it aloud). The server picks it
+  from the story id; the client sends `storyId` to `/api/tts/sign` and can never send a voice or
+  instruction text. The signature now covers the story too.
+- **Cache:** Gemini files are keyed by provider + model + voice + mood + text, so changing any of them
+  never serves stale audio. Kokoro keeps its original key, so the existing cache still serves as the
+  fallback. Fallback audio is never written under the Gemini key, and it is sent `no-store` so the
+  browser doesn't pin the Kokoro voice to a line either; the next request tries Gemini again.
+- **OpSec:** OpenRouter ignores `provider.only` on `/audio/speech`, so `lib/tts.js` hard-codes the one
+  model it may send there (`SPEECH_MODELS_ALLOWED`) and refuses anything else before any network call.
+- `/api/tts/health` is ok when either provider works, and reports both.
+- The game route's pre-render passes the story id, so it warms the same file the player will ask for.
+- New `tests/tts.test.mjs` (provider chain, cache keys, fallback caching, allow-list, request shape,
+  browser cache headers); the routes test covers mood injection and story-swapped signatures.
+- Needs `OPENROUTER_API_KEY` in `backend/.env` on the droplet (a deploy does not write `.env`).
+
 ## Unreleased — summary for the unified FaithBot admin (2026-11-22)
 
 - **New `GET /api/internal/summary`**, a server-to-server endpoint the FaithBot admin calls on

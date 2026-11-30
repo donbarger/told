@@ -19,32 +19,36 @@ function useTtsAvailable() {
 // A streaming audio URL the browser can play as bytes arrive — no fetch+blob
 // buffering, no waiting for the whole WAV. An <audio> element cannot send the
 // Bearer header, so the server signs the URL for this exact line instead (told#3).
-async function signedStreamUrl(text) {
-  const r = await apiFetch('/api/tts/sign', { method: 'POST', body: JSON.stringify({ text }) });
+// The story id is all the client says about delivery: the server picks the voice and
+// the story's mood from it, so a client cannot supply instruction text.
+async function signedStreamUrl(text, storyId) {
+  const r = await apiFetch('/api/tts/sign', { method: 'POST', body: JSON.stringify({ text, storyId }) });
   if (!r.ok) throw new Error(`sign ${r.status}`);
   const { url } = await r.json();
   return `${BASE}${url}`;
 }
 
-export default function NarrationButton({ text, autoplay = false }) {
+export default function NarrationButton({ text, storyId, autoplay = false }) {
   const ttsAvailable = useTtsAvailable();
   const [state, setState]       = useState('idle'); // idle | loading | playing | paused | error
   const audioRef                = useRef(null);
   const currentTextRef          = useRef(null);
   const autoStartedForRef       = useRef(null);
-  // { text, url } once signed. Signed as soon as the text arrives, so a tap can call
+  // { key, url } once signed (key = story + text). Signed as soon as the text arrives, so a tap can call
   // play() without awaiting the network first: Safari only honors play() inside the
   // gesture, and an await in between loses it.
-  const signedRef               = useRef({ text: null, url: null });
+  const signedRef               = useRef({ key: null, url: null });
+  const signKey                 = `${storyId || ''}::${text || ''}`;
 
   useEffect(() => {
     if (!text || ttsAvailable !== true) return;
     let cancelled = false;
-    signedStreamUrl(text)
-      .then((url) => { if (!cancelled) signedRef.current = { text, url }; })
+    const key = signKey;
+    signedStreamUrl(text, storyId)
+      .then((url) => { if (!cancelled) signedRef.current = { key, url }; })
       .catch(() => { /* signing again on tap reports the error */ });
     return () => { cancelled = true; };
-  }, [text, ttsAvailable]);
+  }, [text, storyId, signKey, ttsAvailable]);
 
   // Clean up when text changes (new scene = fresh audio)
   useEffect(() => {
@@ -72,9 +76,9 @@ export default function NarrationButton({ text, autoplay = false }) {
 
     const thisText = text;
     setState('loading');
-    let url = signedRef.current.text === thisText ? signedRef.current.url : null;
+    let url = signedRef.current.key === signKey ? signedRef.current.url : null;
     if (!url) {
-      try { url = await signedStreamUrl(thisText); }
+      try { url = await signedStreamUrl(thisText, storyId); }
       catch { setState('error'); return; }
       if (currentTextRef.current !== thisText) return;   // scene moved on while signing
     }
@@ -94,7 +98,7 @@ export default function NarrationButton({ text, autoplay = false }) {
       // Browser autoplay policy or other play() rejection
       setState(err?.name === 'NotAllowedError' ? 'idle' : 'error');
     }
-  }, [text]);
+  }, [text, storyId, signKey]);
 
   // Autoplay on new scene; arm first-tap fallback if browser blocks it.
   useEffect(() => {

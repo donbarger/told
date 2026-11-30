@@ -30,3 +30,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 homeKitchen, dinnerParty, hosting, familyGather, eventSetup, backKitchen, livingRoom, doorway, apartment, longRoad, feast
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Quick and busy at first, slowing into stillness.";

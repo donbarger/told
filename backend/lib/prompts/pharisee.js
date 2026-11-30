@@ -30,3 +30,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 prayerBreakfast, committeeRoom, charityEvent, churchLobby, volunteer, communityGather, socialMedia, driveHome, apartment, coldStreet, longRoad, mirror
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Measured and self-assured, slowly turning searching and humble.";

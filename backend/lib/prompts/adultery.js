@@ -30,3 +30,7 @@ CORE RULES:
 SCENE TYPES (pick the single best fit):
 publicSquare, courtyard, marketplace, crowd, alone, doorway, openRoad, poolSide, street, hall, outdoors
 ${SHARED_RULES}`;
+
+// How narration should sound for this story: the delivery direction sent with every line
+// (lib/tts.js). Chosen on the server from the story id; a client can never supply it.
+export const NARRATION_MOOD = "Hushed and tense, slow and compassionate; release at the end.";

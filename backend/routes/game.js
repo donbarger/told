@@ -108,7 +108,8 @@ router.post('/next', async (req, res) => {
     console.log('[game/next] parsed card keys:', Object.keys(card));
     // Fire-and-forget TTS pre-render so the audio is cached by the time the
     // client's NarrationButton requests it (cache HIT → ~0.2s vs ~4s MISS).
-    if (card?.scene) pregenTts(card.scene);
+    // Same story id the client will sign with, so the warmed file is the one it asks for.
+    if (card?.scene) pregenTts(card.scene, storyId);
     res.json(card);
   } catch (err) {
     console.error('[game/next] ERROR:', err.message);

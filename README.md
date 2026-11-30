@@ -40,7 +40,7 @@ Told is an interactive parables project by IMB Innovation. Twenty-four of the st
 - **Frontend** — React 18 + Vite, vanilla CSS on the IMB brand system (Nunito Sans display, Source Sans 3 body, Lora for narrative serif, IMB navy / teal / red / orange palette on a light surface)
 - **Backend** — Node + Express, SQLite (`better-sqlite3`), Passport (Google OAuth 2.0), JWT sessions, express-rate-limit
 - **AI scene generation** — Anthropic API, called directly through the official SDK (`@anthropic-ai/sdk` 1.3.0), model Claude Haiku 5.5 (`claude-haiku-5-5`) at `effort: low`, with a 16,000-token cap so its always-on thinking never crowds out the scene card
-- **Narration** (optional) — self-hosted Kokoro-compatible TTS endpoint with on-disk WAV cache. Signed-in players only: the page gets a URL signed for one exact line from `POST /api/tts/sign`, and `GET /api/tts` plays nothing else
+- **Narration** (optional) — Gemini 3.8 Flash-Lite TTS through OpenRouter (voice Kore, with a per-story delivery mood: `NARRATION_MOOD` in each `backend/lib/prompts/<story>.js`), falling back to a self-hosted Kokoro endpoint when OpenRouter fails. On-disk WAV cache keyed by provider + model + voice + mood + text; fallback audio is never cached under the Gemini key. Signed-in players only: the page gets a URL signed for one exact line from `POST /api/tts/sign`, and `GET /api/tts` plays nothing else
 - **Production** — Digital Ocean droplet, Caddy reverse proxy with auto-TLS, PM2 process manager
 
 ## Three presentation templates
@@ -85,7 +85,7 @@ backend/
     auth.js                  # /google, /google/callback, /me, /me/prefs
     game.js                  # /start, /complete, /next (AI scene generation)
     admin.js                 # /users, /stats, /users/:id/{block,unblock}
-    tts.js                   # proxy + SHA-256 disk cache of narration audio; signed-URL gate
+    tts.js                   # narration: Gemini → Kokoro chain, speech-model allow-list, disk cache, signed URLs
   data/                      # users.db (gitignored, 600 perms in prod)
   cache/tts/                 # WAV cache (gitignored)
 ```
@@ -127,8 +127,9 @@ Visit [http://localhost:5175](http://localhost:5175).
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | OAuth 2.0 credentials |
 | `ANTHROPIC_API_KEY` | Scene generation (Anthropic API, direct). Told's own key: Keychain `TOLD_ANTHROPIC_API_KEY`. Without it `/api/game/next` answers 503 |
 | `ADMIN_EMAILS` | Comma-separated admin emails (default `dbarger@imb.org,donbarger@gmail.com`) |
-| `TTS_SERVER_URL` *(optional)* | Kokoro-compatible narration endpoint |
-| `HF_TTS_VOICE` *(optional)* | Voice key (default `am_michael`) |
+| `OPENROUTER_API_KEY` *(optional)* | Narration, primary: Gemini 3.8 Flash-Lite TTS. Told's own key if it has one (Keychain `TOLD_OPENROUTER_API_KEY`). Only `google/gemini-3.8-flash-lite-tts` is ever sent to OpenRouter's `/audio/speech` (hard-coded allow-list, because that route ignores `provider.only`) |
+| `TTS_SERVER_URL` *(optional)* | Narration, fallback: Kokoro-compatible endpoint, used only when OpenRouter is unset or fails |
+| `HF_TTS_VOICE` *(optional)* | Kokoro voice key (default `am_michael`) |
 
 ## Admin
 
