@@ -3,6 +3,13 @@
 All notable changes to **Told** are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased — better-sqlite3 12.11.1, ready for Node 26 (2026-12-12)
+
+- **better-sqlite3 12.9.0 → 12.11.1.** 12.9.0 has no prebuilt binary for Node 26, so after the droplet
+  moves off Node 22 (end of life 2027-04-30, donbarger/claude-config#40) `npm ci` would fall back to
+  compiling, and the droplet has no `make`. 12.11.1 ships prebuilds for Node 22 and 26. No code change;
+  the 28 backend tests pass on both.
+
 ## Unreleased — narration on Gemini TTS, with a mood per story (2026-11-29)
 
 - **Narration now comes from Gemini 3.8 Flash-Lite TTS through OpenRouter**, voice Kore. The
