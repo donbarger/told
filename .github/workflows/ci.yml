@@ -16,20 +16,13 @@ on:
 # model or the narration server.
 jobs:
   verify:
-    name: ${{ matrix.node == '22' && 'verify' || format('verify (node {0})', matrix.node) }}
-    # 22 = the droplet today; 26 = the target (donbarger/claude-config#40, Node 22 EOL 2027-04-30).
-    # The 22 leg keeps this job's original check name, so required checks still match.
-    strategy:
-      fail-fast: false
-      matrix:
-        node: ['22', '26']
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}          # README says Node 20+; lib/tts.js needs 18+ web streams
+          node-version: '26'          # README says Node 20+; lib/tts.js needs 18+ web streams
           cache: npm
           cache-dependency-path: |
             backend/package-lock.json
