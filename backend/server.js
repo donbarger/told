@@ -61,6 +61,9 @@ app.use('/api/auth',  authRouter);
 app.use('/api/tts',   ttsRouter);
 app.use('/api/game',  gameRouter);
 app.use('/api/admin', adminRouter);
+// Anything under /api no router answered: JSON, because the frontend parses every /api reply as
+// JSON. Express's default HTML 404 showed up as "Unexpected token '<'" and hid the wrong URL (#2).
+app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
 

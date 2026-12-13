@@ -125,6 +125,17 @@ test('/health answers', async () => {
   assert.equal((await r.json()).ok, true);
 });
 
+test('an unknown /api path is a JSON 404, not an HTML error page', async () => {
+  // The frontend parses every /api response as JSON. Express's default 404 is HTML, which surfaced in
+  // the browser as "Unexpected token '<'" and hid the real cause: a wrong URL (#2).
+  for (const [method, p] of [['GET', '/api/nope'], ['POST', '/api/nope'], ['GET', '/api/auth/nope']]) {
+    const r = await fetch(base + p, { method, headers: { 'Content-Type': 'application/json' }, body: method === 'GET' ? undefined : '{}' });
+    assert.equal(r.status, 404, `${method} ${p}`);
+    assert.match(r.headers.get('content-type') || '', /application\/json/, `${method} ${p} content-type`);
+    assert.deepEqual(await r.json(), { error: 'Not found' });
+  }
+});
+
 // ── The one that matters most ──────────────────────────────────────────────────────────────────
 test('every guarded API router refuses anonymous callers', async () => {
   // The mount list is READ FROM server.js rather than hardcoded, so a router added later is covered
