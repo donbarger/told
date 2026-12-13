@@ -3,6 +3,12 @@
 All notable changes to **Told** are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased — unknown /api paths answer JSON (2026-12-13)
+
+- **`/api/<anything unmatched>` now returns `404 {"error":"Not found"}`** instead of Express's HTML
+  error page, which the frontend reported as `Unexpected token '<'` (#2). Guarded routers still answer
+  401 first. New routes test covers GET and POST.
+
 ## Unreleased — better-sqlite3 12.11.1, ready for Node 26 (2026-12-12)
 
 - **better-sqlite3 12.9.0 → 12.11.1.** 12.9.0 has no prebuilt binary for Node 26, so after the droplet
