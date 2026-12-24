@@ -3,6 +3,10 @@
 All notable changes to **Told** are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased: security dependency updates (2026-12-24)
+
+- Security lockfile refresh: `vite` 6.4.5 → 6.4.6 (GHSA-p4f5-76q4-ffq7, critical, dev server only), `semver` 6.3.1 → 6.3.2. Dev dependencies, so not listed in `sbom.cdx.json`.
+
 ## Unreleased — unknown /api paths answer JSON (2026-12-13)
 
 - **`/api/<anything unmatched>` now returns `404 {"error":"Not found"}`** instead of Express's HTML
